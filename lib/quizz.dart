@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:quizz_app/questions_screen.dart';
 import 'package:quizz_app/start_screen.dart';
 
-class Quizz extends StatefulWidget{
-  Quizz ({super.key});
+class Quizz extends StatefulWidget {
+  Quizz({super.key});
 
   @override
   State<Quizz> createState() {
@@ -14,31 +14,34 @@ class Quizz extends StatefulWidget{
 class _QuizzState extends State<Quizz> {
   var activeScreen = 'start-screen';
 
-  void switchScreen(){
+  void switchScreen() {
     setState(() {
       activeScreen = 'questions-screen';
     });
   }
 
-@override
+  @override
   Widget build(BuildContext context) {
     Widget currentScreen = StartScreen(switchScreen);
 
-    if (activeScreen == 'questions-screen'){
+    if (activeScreen == 'questions-screen') {
       currentScreen = QuestionsScreen();
     }
 
     return MaterialApp(
       home: Scaffold(
         body: Container(
-          decoration :const BoxDecoration(
+          decoration: const BoxDecoration(
             gradient: LinearGradient(
-              colors : [Colors.lightBlueAccent, Color.fromARGB(255, 224, 166, 185)],
-              begin : Alignment.topCenter,
+              colors: [
+                Colors.lightBlueAccent,
+                Color.fromARGB(255, 224, 166, 185),
+              ],
+              begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
-              ),
+            ),
           ),
-          child : currentScreen,
+          child: currentScreen,
         ),
       ),
     );
